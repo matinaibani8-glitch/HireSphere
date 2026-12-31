@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | HireSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172554;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #102344;
+            padding: 25px 18px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .logo i {
+            color: #38a5ff;
+            margin-right: 8px;
+        }
+
+        .logo span {
+            color: #38a5ff;
+        }
+
+        .tagline {
+            font-size: 11px;
+            text-align: center;
+            color: #b8c7dd;
+            margin-top: 3px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            color: #dce6f5;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a i {
+            width: 22px;
+            font-size: 18px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #1263e8;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            background: #1c477e;
+            padding: 22px 12px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .sidebar-bottom i {
+            font-size: 45px;
+            color: #a9d4ff;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-bottom h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-bottom p {
+            font-size: 11px;
+            color: #d3e5ff;
+        }
+
+        /* Main content */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+
+        .header {
+            height: 85px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 35px;
+            gap: 20px;
+        }
+
+        .company-name {
+            border: 1px solid #dce4f0;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .company-name i {
+            margin-right: 8px;
+            color: #1263e8;
+        }
+
+        .profile {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #e1eaff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            color: #1263e8;
+        }
+
+        .logout {
+            padding: 11px 18px;
+            background: #fff0f0;
+            color: #e53935;
+            border: 1px solid #ffcaca;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background: #e53935;
+            color: white;
+        }
+
+        /* Dashboard body */
+
+        .content {
+            padding: 25px;
+        }
+
+        /* Welcome section */
+
+        .welcome {
+            background: linear-gradient(110deg, #073c91, #087bfa);
+            color: white;
+            padding: 35px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            min-height: 175px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e0edff;
+            font-size: 14px;
+        }
+
+        .welcome i {
+            font-size: 65px;
+            color: #b7d9ff;
+            margin-right: 35px;
+        }
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid transparent;
+        }
+
+        .stat-card.blue {
+            background: #e7f1ff;
+            border-color: #c8dfff;
+        }
+
+        .stat-card.green {
+            background: #e3f8ef;
+            border-color: #c8edda;
+        }
+
+        .stat-card.purple {
+            background: #f0eaff;
+            border-color: #dfd1ff;
+        }
+
+        .stat-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+        }
+
+        .blue .stat-icon {
+            background: #c8e0ff;
+            color: #1263e8;
+        }
+
+        .green .stat-icon {
+            background: #c4f0dc;
+            color: #069669;
+        }
+
+        .purple .stat-icon {
+            background: #ddd0ff;
+            color: #7135d7;
+        }
+
+        .stat-info h2 {
+            font-size: 27px;
+            margin-bottom: 3px;
+        }
+
+        .stat-info p {
+            font-size: 13px;
+            color: #52627c;
+        }
+
+        /* Quick actions */
+
+        .section {
+            background: white;
+            border: 1px solid #e0e7f2;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+        }
+
+        .section-heading h2 i {
+            color: #1263e8;
+            margin-right: 8px;
+        }
+
+        .section-heading span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .action-card {
+            padding: 20px;
+            border-radius: 12px;
+            color: white;
+            min-height: 140px;
+            transition: 0.3s;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-card i {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .action-card h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .action-card p {
+            font-size: 11px;
+            color: #f0f5ff;
+        }
+
+        .action-blue {
+            background: linear-gradient(135deg, #0755dc, #087cf5);
+        }
+
+        .action-green {
+            background: linear-gradient(135deg, #009875, #05b58b);
+        }
+
+        .action-purple {
+            background: linear-gradient(135deg, #5830b9, #8245d9);
+        }
+
+        .action-orange {
+            background: linear-gradient(135deg, #ed8500, #ffae0b);
+        }
+
+        /* Recent data */
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .view-all {
+            color: #1263e8;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th {
+            background: #edf2fa;
+            color: #263957;
+            padding: 12px 10px;
+            text-align: left;
+            font-size: 11px;
+        }
+
+        td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #e5ebf3;
+            font-size: 11px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px 10px;
+            color: #94a3b8;
+        }
+
+        .empty i {
+            display: block;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        footer span {
+            color: #1263e8;
+            font-weight: 700;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 1100px) {
+            .actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .menu {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .menu a {
+                white-space: nowrap;
+                font-size: 12px;
+                margin: 0;
+            }
+
+            .menu a i {
+                display: none;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .header {
+                height: auto;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .company-name {
+                font-size: 10px;
+                padding: 8px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 20px;
+            }
+
+            .welcome i {
+                display: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .logout {
+                padding: 8px;
+                font-size: 11px;
+            }
+
+            .profile {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-briefcase"></i>Hire<span>Sphere</span>
+            <div class="tagline">Find. Hire. Grow.</div>
+        </div>
+
+        <nav class="menu">
+
+            <a href="{% url 'recruiter_dash' %}" class="active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="{% url 'jobpost' %}">
+                <i class="fa-solid fa-circle-plus"></i>
+                Post a Job
+            </a>
+
+            <a href="{% url 'managejobs' %}">
+                <i class="fa-solid fa-briefcase"></i>
+                Manage Jobs
+            </a>
+
+            <a href="{% url 'viewapplications' %}">
+                <i class="fa-solid fa-users"></i>
+                View Applications
+            </a>
+
+            <a href="{% url 'company_profile' %}">
+                <i class="fa-solid fa-building"></i>
+                Company Profile
+            </a>
+
+            <a href="{% url 'logout' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-magnifying-glass-chart"></i>
+            <h4>Build Your Dream Team</h4>
+            <p>Great talent is just a click away!</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="company-name">
+                <i class="fa-solid fa-building"></i>
+                {{ company_name|default:"Your Company" }}
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="profile">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <a href="{% url 'logout' %}" class="logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </header>
+
+
+        <div class="content">
+
+            <!-- Welcome Banner -->
+
+            <section class="welcome">
+
+                <div>
+                    <h1>Welcome Back, Recruiter! 👋</h1>
+                    <p>Find the right talent for your company and grow your team.</p>
+                </div>
+
+                <i class="fa-solid fa-user-tie"></i>
+
+            </section>
+
+
+            <!-- Statistics -->
+
+            <section class="stats">
+
+                <div class="stat-card blue">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <h2>{{ posted_jobs|length }}</h2>
+                        <p>Posted Jobs</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <h2>{{ application_count|default:"0" }}</h2>
+                        <p>Applications</p>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card purple">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <h2>1</h2>
+                        <p>Your Company</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+
+            <section class="section">
+
+                <div class="section-heading">
+
+                    <h2>
+                        <i class="fa-solid fa-bolt"></i>
+                        Quick Actions
+                    </h2>
+
+                    <span>Manage your hiring activities easily</span>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <a href="{% url 'jobpost' %}" class="action-card action-blue">
+
+                        <i class="fa-solid fa-circle-plus"></i>
+
+                        <h3>Post a New Job</h3>
+
+                        <p>Create a new job opening</p>
+
+                    </a>
+
+
+                    <a href="{% url 'managejobs' %}" class="action-card action-green">
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                        <h3>Manage Jobs</h3>
+
+                        <p>View and manage posted jobs</p>
+
+                    </a>
+
+
+                    <a href="{% url 'viewapplications' %}" class="action-card action-purple">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <h3>View Applications</h3>
+
+                        <p>Review job seeker applications</p>
+
+                    </a>
+
+
+                    <a href="{% url 'company_profile' %}" class="action-card action-orange">
+
+                        <i class="fa-solid fa-building"></i>
+
+                        <h3>Company Profile</h3>
+
+                        <p>Update your company details</p>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Jobs and Applications -->
+
+            <div class="bottom-grid">
+
+
+                <!-- Recent Jobs -->
+
+                <section class="section">
+
+                    <div class="section-heading">
+
+                        <h2>
+                            <i class="fa-solid fa-briefcase"></i>
+                            Your Recent Jobs
+                        </h2>
+
+                        <a href="#" class="view-all">View All →</a>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Location</th>
+                                    <th>Salary</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for job in posted_jobs %}
+
+                                <tr>
+                                    <td>{{ job.job_title }}</td>
+                                    <td>{{ job.location }}</td>
+                                    <td>{{ job.salary }}</td>
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+                                    <td colspan="3" class="empty">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                        No jobs posted yet.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Recent Applications -->
+
+                <section class="section">
+
+                    <div class="section-heading">
+
+                        <h2>
+                            <i class="fa-solid fa-users"></i>
+                            Recent Applications
+                        </h2>
+
+                        <a href="#" class="view-all">View All →</a>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Applicant Name</th>
+                                    <th>Job Title</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td colspan="3" class="empty">
+                                        <i class="fa-solid fa-folder-open"></i>
+                                        No applications received yet.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>© 2026 <span>HireSphere</span>. All rights reserved.</p>
+
+            <p>Empowering Businesses, Connecting Talent 💙</p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

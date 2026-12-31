@@ -1,0 +1,345 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSphere | Job Seeker Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #172554;
+            color: white;
+            position: fixed;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .sidebar h4 {
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+        }
+
+        .user {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #0000000a;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #2563eb, #1e40af);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 12px;
+            font-size: 30px;
+        }
+
+        .welcome p {
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            margin: 30px 0 20px;
+            font-size: 21px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000008;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+            color: #2563eb;
+        }
+
+        .profile-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000008;
+        }
+
+        .profile-card p {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .jobs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #00000008;
+        }
+
+        .job-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .job-card p {
+            color: #64748b;
+            margin: 9px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 7px 12px;
+            border-radius: 5px;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar a {
+                display: inline-block;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .cards,
+            .jobs {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                gap: 20px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        .sidebar a.logout {
+            background: #dc2626;
+            color: white;
+            margin-top: 35px;
+        }
+
+        .sidebar a.logout:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">Hire<span>Sphere</span></div>
+
+        <h4>MENU</h4>
+
+        <a href="{% url 'jobseeker_dash' %}" class="active">
+            Dashboard
+        </a>
+
+        <a href="{% url 'myprofile' %}">
+            My Profile
+        </a>
+
+        <a href="{% url 'browse_jobs' %}">
+            Browse Jobs
+        </a>
+
+        <a href="{% url 'myapplications' %}">
+            My Applications
+        </a>
+        <a href="{% url 'logout' %}" class="logout">
+            Logout
+        </a>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Dashboard</h2>
+
+            <div class="user">
+                Welcome, {{ request.user.username }}
+            </div>
+        </div>
+
+        <div class="welcome">
+
+            <h1>Hello, {{ request.user.first_name|default:request.user.username }}! 👋</h1>
+
+            <p>
+                Welcome to HireSphere. Find your dream job and
+                take the next step in your career.
+            </p>
+
+        </div>
+
+        <h2 class="section-title">Your Overview</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Available Jobs</h3>
+                <h2>Explore</h2>
+            </div>
+
+            <div class="card">
+                <h3>Applications</h3>
+                <h2>0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Profile Status</h3>
+                <h2>Active</h2>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">My Profile</h2>
+
+        <div class="profile-card">
+
+            <div>
+                <h3>{{ request.user.username }}</h3>
+                <p>{{ request.user.email }}</p>
+                <p>Manage your professional profile.</p>
+            </div>
+
+            <a href="{% url 'myprofile' %}" class="btn">
+                View Profile
+            </a>
+
+        </div>
+
+        <h2 class="section-title" id="jobs">Recommended Jobs</h2>
+
+        <div class="jobs">
+
+            <div class="job-card">
+                <h3>Python Developer</h3>
+                <p>Company: Example Company</p>
+                <p>Location: Remote</p>
+                <span class="tag">Full Time</span>
+            </div>
+
+            <div class="job-card">
+                <h3>Django Developer</h3>
+                <p>Company: Example Company</p>
+                <p>Location: Ahmedabad</p>
+                <span class="tag">Full Time</span>
+            </div>
+
+        </div>
+
+    </div>
+    
+
+</body>
+
+</html>

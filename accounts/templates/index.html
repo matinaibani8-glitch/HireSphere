@@ -1,0 +1,503 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSphere | Find Your Dream Career</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f9ff;
+            color: #17213b;
+        }
+
+        nav {
+            height: 82px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            border-bottom: 1px solid #edf0f7;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #17213b;
+        }
+
+        .logo span {
+            color: #4568f5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #58627a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #4568f5;
+        }
+
+        .auth {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .auth a {
+            text-decoration: none;
+            padding: 12px 21px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .login {
+            color: #263453;
+        }
+
+        .signup {
+            background: #4568f5;
+            color: white;
+        }
+
+        .hero {
+            padding: 95px 8% 85px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, #e3eaff, #f7f9ff 65%);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 16px;
+            background: #e8edff;
+            color: #4568f5;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.13;
+            letter-spacing: -2.5px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 span {
+            color: #4568f5;
+        }
+
+        .hero p {
+            color: #707b93;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 22px auto 35px;
+        }
+
+        .search-box {
+            max-width: 760px;
+            margin: auto;
+            padding: 10px;
+            background: white;
+            border: 1px solid #e9edf6;
+            border-radius: 15px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 15px 45px #233a7012;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 14px;
+            font-size: 14px;
+        }
+
+        .search-box button {
+            border: none;
+            background: #4568f5;
+            color: white;
+            padding: 0 25px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 65px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 23px;
+        }
+
+        .stat small {
+            color: #8992a7;
+            font-size: 12px;
+        }
+
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-head h2 {
+            font-size: 31px;
+            letter-spacing: -1px;
+        }
+
+        .section-head p {
+            color: #8790a5;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .category,
+        .job-card {
+            background: white;
+            border: 1px solid #edf0f6;
+            border-radius: 16px;
+            padding: 25px;
+            transition: .25s;
+        }
+
+        .category:hover,
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px #233a7010;
+        }
+
+        .category .symbol {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: #edf1ff;
+            color: #4568f5;
+            border-radius: 12px;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .category h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .category p {
+            color: #8a93a8;
+            font-size: 12px;
+        }
+
+        .jobs {
+            background: #fff;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .job-card .company {
+            color: #4568f5;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .job-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .job-card p {
+            color: #8790a5;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .job-meta {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #edf0f6;
+            margin-top: 22px;
+            padding-top: 17px;
+            color: #68748e;
+            font-size: 12px;
+        }
+
+        .cta {
+            margin: 30px 8% 75px;
+            padding: 55px 25px;
+            border-radius: 22px;
+            text-align: center;
+            background: linear-gradient(120deg, #17264d, #4568f5);
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 13px;
+        }
+
+        .cta p {
+            color: #d5defd;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .cta a {
+            display: inline-block;
+            text-decoration: none;
+            background: white;
+            color: #3458e8;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #111c37;
+            color: white;
+            padding: 35px 8%;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: #aab4ce;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        @media(max-width: 800px) {
+            .nav-links {
+                display: none;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .job-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero {
+                padding-top: 70px;
+            }
+        }
+
+        @media(max-width: 520px) {
+            nav {
+                padding: 0 5%;
+            }
+
+            .auth a {
+                padding: 10px 12px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                padding: 15px;
+            }
+
+            .categories,
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                gap: 25px;
+            }
+
+            section {
+                padding: 55px 5%;
+            }
+
+            .cta {
+                margin-left: 5%;
+                margin-right: 5%;
+            }
+        }
+
+        .developer-credit {
+            color: #a9b7d0;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .developer-credit span {
+            color: #6c8cff;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            margin-left: 4px;
+        }
+
+        .developer-credit i {
+            color: #6c8cff;
+            margin-left: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Hire<span>Sphere</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#jobs">Featured Jobs</a>
+        </div>
+        <div class="auth">
+            <a class="login" href="{% url 'login' %}">Log In</a>
+            <a class="signup" href="{% url 'signup' %}">Get Started</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="tag">✦ YOUR NEXT CHAPTER STARTS HERE</div>
+        <h1>Discover a career that <span>moves you forward.</span></h1>
+        <p>Connect with opportunities that match your skills, passion and ambition. Your dream career is closer than you
+            think.</p>
+
+        <form class="search-box" action="{% url 'browse_jobs' %}" method="get">
+            <input type="text" name="search" placeholder="Job title, keyword or company">
+            <button type="submit">Find Jobs →</button>
+        </form>
+
+        <div class="stats">
+            <div class="stat"><strong>500+</strong><small>Career Opportunities</small></div>
+            <div class="stat"><strong>100+</strong><small>Partner Companies</small></div>
+            <div class="stat"><strong>1K+</strong><small>Active Job Seekers</small></div>
+        </div>
+    </div>
+
+    <section id="categories">
+        <div class="section-head">
+            <h2>Explore by category</h2>
+            <p>Find opportunities in the field you love.</p>
+        </div>
+        <div class="categories">
+            <div class="category">
+                <div class="symbol">⌘</div>
+                <h3>Technology</h3>
+                <p>Software, IT & Development</p>
+            </div>
+            <div class="category">
+                <div class="symbol">▤</div>
+                <h3>Marketing</h3>
+                <p>Branding & Digital Marketing</p>
+            </div>
+            <div class="category">
+                <div class="symbol">◈</div>
+                <h3>Finance</h3>
+                <p>Banking & Accounting</p>
+            </div>
+            <div class="category">
+                <div class="symbol">✦</div>
+                <h3>Design</h3>
+                <p>UI/UX & Creative Design</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="jobs" id="jobs">
+        <div class="section-head">
+            <h2>Opportunities worth exploring</h2>
+            <p>Your next opportunity could be one click away.</p>
+        </div>
+        <div class="job-grid">
+            <div class="job-card">
+                <div class="company">TECHNOLOGY</div>
+                <h3>Python Developer</h3>
+                <p>Build modern applications and solve real-world problems.</p>
+                <div class="job-meta"><span>Full Time</span><span>Remote / On-site</span></div>
+            </div>
+            <div class="job-card">
+                <div class="company">DESIGN</div>
+                <h3>UI/UX Designer</h3>
+                <p>Create beautiful and intuitive digital experiences.</p>
+                <div class="job-meta"><span>Full Time</span><span>On-site</span></div>
+            </div>
+            <div class="job-card">
+                <div class="company">MARKETING</div>
+                <h3>Digital Marketer</h3>
+                <p>Help brands grow through creative digital strategies.</p>
+                <div class="job-meta"><span>Full Time</span><span>Hybrid</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta">
+        <h2>Ready to take the next step?</h2>
+        <p>Create your profile and start exploring new opportunities today.</p>
+        <a href="{% url 'signup' %}">Create Your Account →</a>
+    </div>
+
+    <footer>
+        <div>
+            <div class="logo" style="color:white">Hire<span>Sphere</span></div>
+            <p>Connecting talent with opportunity.</p>
+        </div>
+        <p>© 2026 HireSphere. All rights reserved.</p>
+        <div class="developer-credit">
+            Designed & Developed by
+            <span>Aibani's Group</span>
+            <i class="fa-solid fa-code"></i>
+        </div>
+    </footer>
+</body>
+
+</html>

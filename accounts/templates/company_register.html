@@ -1,0 +1,370 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Company | HireSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f7fc;
+            color: #17233d;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 75px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid #e8ebf2;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #17233d;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #4169e1;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .page-container {
+            max-width: 1150px;
+            margin: 65px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .intro {
+            padding: 20px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e6edff;
+            color: #4169e1;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .intro h1 {
+            font-size: 43px;
+            line-height: 1.25;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .intro h1 span {
+            color: #4169e1;
+        }
+
+        .intro p {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+            color: #34445f;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-card {
+            background: white;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 15px 50px rgba(30, 50, 90, 0.08);
+            border: 1px solid #edf0f7;
+        }
+
+        .form-heading {
+            margin-bottom: 28px;
+        }
+
+        .form-heading h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            font-size: 13px;
+            color: #8994a8;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #34445f;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e0e5ef;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            color: #17233d;
+            background: #fbfcff;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #4169e1;
+            box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.1);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-group small {
+            display: block;
+            color: #929db0;
+            margin-top: 7px;
+            font-size: 11px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #4169e1, #3154c9);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(65, 105, 225, 0.25);
+        }
+
+        .secure-text {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 11px;
+            color: #8994a8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-top: 1px solid #e8ebf2;
+            color: #8994a8;
+            font-size: 12px;
+        }
+
+        footer span {
+            display: block;
+            margin-top: 8px;
+            color: #4169e1;
+            font-weight: 700;
+        }
+
+        @media (max-width: 850px) {
+            .page-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin: 35px auto;
+            }
+
+            .intro h1 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .intro h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">Hire<span>Sphere</span></a>
+        <a href="/" class="back-link">← Back to Home</a>
+    </nav>
+
+    <main class="page-container">
+
+        <section class="intro">
+            <div class="tag">RECRUITER PORTAL</div>
+
+            <h1>
+                Let's build your
+                <span>company profile.</span>
+            </h1>
+
+            <p>
+                Introduce your organization to talented professionals.
+                Create your company profile and start finding the right people.
+            </p>
+
+            <div class="benefits">
+                <div>✓ Showcase your organization</div>
+                <div>✓ Connect with talented candidates</div>
+                <div>✓ Manage your hiring process</div>
+            </div>
+        </section>
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <h2>Company Registration</h2>
+                <p>Enter your company details below.</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" name="company_name" placeholder="Enter your company name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Industry *</label>
+                        <input type="text" name="industry" placeholder="e.g. IT Services" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Founded Year</label>
+                        <input type="number" name="founded_year" placeholder="e.g. 2020">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Company Email *</label>
+                        <input type="email" name="email" placeholder="company@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Company Location *</label>
+                        <input type="text" name="location" placeholder="City, State" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Company Website</label>
+                        <input type="url" name="website" placeholder="https://example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Logo</label>
+                    <input type="file" name="logo" accept="image/*">
+                    <small>Upload your company logo (PNG, JPG).</small>
+                </div>
+                <div class="form-group">
+                    <label>Number of Employees</label>
+                    <input type="number" name="employees" placeholder="e.g. 50" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Description *</label>
+                    <textarea name="description" rows="5"
+                        placeholder="Tell us about your company, services, team and work culture..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Register Company →
+                </button>
+
+                <p class="secure-text">
+                    🔒 Your company information is securely submitted.
+                </p>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 HireSphere. All rights reserved.
+        <span>Designed & Developed by Matin Aibani</span>
+    </footer>
+
+</body>
+
+</html>

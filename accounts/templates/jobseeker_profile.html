@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSphere - Complete Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff, #f8faff, #ede9fe);
+            padding: 50px 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand h1 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #4338ca;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #7c3aed;
+        }
+
+        .brand p {
+            margin-top: 8px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Main Card */
+
+        .profile-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(30, 41, 59, 0.09);
+            border: 1px solid #e8eaf5;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h2 {
+            font-size: 27px;
+            font-weight: 750;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* Django Form */
+
+        form p {
+            margin-bottom: 22px;
+        }
+
+        form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 650;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        form input:not([type="file"]):not([type="checkbox"]),
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dbe1ee;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            color: #334155;
+            background: #f8fafc;
+            transition: 0.3s ease;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            border-color: #6366f1;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.10);
+        }
+
+        form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        form input[type="file"] {
+            width: 100%;
+            padding: 13px;
+            background: #f8fafc;
+            border: 1px dashed #a5b4fc;
+            border-radius: 10px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        form input[type="checkbox"] {
+            accent-color: #4f46e5;
+        }
+
+        form ul.errorlist {
+            color: #dc2626;
+            font-size: 12px;
+            list-style: none;
+            margin-top: 7px;
+        }
+
+        form .helptext {
+            display: block;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* Submit Button */
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.3s ease;
+            box-shadow: 0 7px 18px rgba(79, 70, 229, 0.22);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.32);
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            .profile-card {
+                padding: 25px 18px;
+            }
+
+            .heading h2 {
+                font-size: 22px;
+            }
+
+            .brand h1 {
+                font-size: 26px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="brand">
+            <h1>Hire<span>Sphere.</span></h1>
+            <p>Your career journey starts here.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="heading">
+                <span class="tag">JOB SEEKER PROFILE</span>
+
+                <h2>Complete Your Profile</h2>
+
+                <p>
+                    Tell us more about yourself, your skills and experience.
+                    A complete profile helps recruiters discover the right
+                    candidate for their opportunities.
+                </p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="submit-btn">
+                    Save Profile &nbsp; →
+                </button>
+
+            </form>
+
+            <div class="footer-text">
+                © 2026 HireSphere. All rights reserved.
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | HireSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+            padding: 20px;
+        }
+
+        .error-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            text-align: center;
+            padding: 55px 35px;
+            border-radius: 22px;
+            box-shadow: 0 15px 50px rgba(30, 41, 59, 0.09);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #4338ca;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #7c3aed;
+        }
+
+        .error-code {
+            font-size: 110px;
+            font-weight: 850;
+            line-height: 1;
+            color: #4f46e5;
+            letter-spacing: -5px;
+        }
+
+        .error-container h2 {
+            font-size: 27px;
+            color: #172554;
+            margin: 20px 0 12px;
+        }
+
+        .error-container p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            text-decoration: none;
+            font-weight: 650;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media(max-width: 500px) {
+            .error-container {
+                padding: 40px 20px;
+            }
+
+            .error-code {
+                font-size: 85px;
+            }
+
+            .error-container h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="error-container">
+
+        <div class="logo">Hire<span>Sphere.</span></div>
+
+        <div class="error-code">404</div>
+
+        <h2>Oops! Page Not Found</h2>
+
+        <p>
+            The page you're looking for doesn't exist or may have been moved.
+            Don't worry, let's get you back on track with your career journey.
+        </p>
+
+        <a href="/" class="home-btn">Back to Homepage →</a>
+
+        <div class="footer">
+            © 2026 HireSphere. All rights reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>

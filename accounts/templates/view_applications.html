@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Applications\</title>
+
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .application-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            color: #1e293b;
+            font-size: 28px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+        }
+
+        .back-btn {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+        }
+
+        .application-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .application-card h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .application-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .applicant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .applicant-header h3 {
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .applicant-header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .status {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .application-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .detail h4 {
+            color: #334155;
+            font-size: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons a {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .resume-btn {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .accept-btn {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .reject-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .page-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .application-details {
+                grid-template-columns: 1fr;
+            }
+
+            .applicant-header {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+        }
+    </style>
+
+
+</head>
+
+
+<body>
+
+
+    <div class="application-container">
+
+        <div class="page-heading">
+            <div>
+                <h1>Job Applications</h1>
+                <p>Manage applications received for your posted jobs.</p>
+            </div>
+
+            <a href="{% url 'recruiter_dash' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="application-card">
+
+            <h2>All Applications</h2>
+
+            {% for application in applications %}
+
+            <div class="application-box">
+
+                <div class="applicant-header">
+                    <div>
+                        <h3>{{ application.user.username }}</h3>
+                        <p>{{ application.user.email }}</p>
+                    </div>
+
+                    <span class="status">
+                        {{ application.status }}
+                    </span>
+                </div>
+
+                <div class="application-details">
+
+                    <div class="detail">
+                        <p>Job Title</p>
+                        <h4>{{ application.job.job_title }}</h4>
+                    </div>
+
+                    <div class="detail">
+                        <p>Applied Date</p>
+                        <h4>{{ application.applied_at }}</h4>
+                    </div>
+
+                </div>
+
+                <div class="action-buttons">
+                    <!-- <a href="#" class="resume-btn">View Resume</a> -->
+                    {% if application.applicant.resume %}
+                    <a href="{{ application.applicant.resume.url }}" target="_blank">
+                        View Resume
+                    </a>
+
+                    <a href="{{ application.applicant.resume.url }}" download>
+                        Download Resume
+                    </a>
+                    {% else %}
+                    Resume not uploaded
+                    {% endif %}
+                    <a href="{% url 'accepted' application.id %}" class="accept-btn">Accept</a>
+                    <a href="{% url 'rejected' application.id %}" class="reject-btn">Reject</a>
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-message">
+                <h3>No Applications Found!</h3>
+                <p>Currently, you have not received any applications.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

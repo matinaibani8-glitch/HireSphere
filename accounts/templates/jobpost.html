@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSphere | Post a Job</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #263449;
+        }
+
+        .navbar {
+            background: #172b4d;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 27px;
+        }
+
+        .logo span {
+            color: #4da3ff;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #8491a5;
+        }
+
+        .form-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #0000000a;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3ed;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #2868c7;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #2868c7;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #174c9c;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2868c7;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-box {
+                padding: 22px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h2 class="logo">Hire<span>Sphere</span></h2>
+        <a href="{% url 'recruiter_dash' %}">Dashboard</a>
+    </header>
+
+    <div class="container">
+
+        <a href="{% url 'recruiter_dash' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <div class="heading">
+            <h1>Post a New Job</h1>
+            <p>Find the right candidate for your company.</p>
+        </div>
+
+        <div class="form-box">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" name="job_title"
+                           placeholder="Enter job title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Description</label>
+                    <textarea name="job_description"
+                              placeholder="Describe the job role and responsibilities..."
+                              required></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Salary</label>
+                        <input type="text" name="salary"
+                               placeholder="Example: 20,000 - 30,000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" name="location"
+                               placeholder="Enter job location" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Qualification</label>
+                    <input type="text" name="qualification"
+                           placeholder="Example: BCA, MCA, B.Tech" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Required Skills</label>
+                    <textarea name="skills"
+                              placeholder="Example: Python, Django, HTML, CSS..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Publish Job
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+    {{ fm.errors }}
+</body>
+</html>
