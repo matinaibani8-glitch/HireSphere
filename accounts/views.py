@@ -188,6 +188,18 @@ def apply_job(request, job_id):
             print("This Email: ",to_mail)
             send_mail(subject=sub,message=msg,from_email=from_mail,recipient_list=to_mail)
             print("Email Send it!")
+            #Application Accept send Admin Email....
+            name = application.applicant.name
+            mail = application.applicant.user.email
+            experience = application.applicant.experience
+            qualification = application.applicant.qualification
+            skills = application.applicant.skills
+            subadmin = "New Application Accepted – Candidate Details | HireSphere"
+            msg2admin = f"""Dear Recruiter,\nYou have successfully accepted a job application on HireSphere.\nCandidate Details:\nCandidate Name: {name}\nEmail: {mail}\nExperience: {experience}\nQualification: {qualification}\nSkills: {skills}\nApplication Status: Accepted\nPlease log in to your HireSphere recruiter dashboard to view the candidate's complete profile and resume.\nThank you for using HireSphere.\nBest Regards,\nHireSphere Team"""
+            from_applicant = from_mail
+            to_admin = [request.user.email]
+            print("This is The email: ",request.user.email)
+            send_mail(subject=subadmin,message=msg2admin,from_email=from_applicant,recipient_list=to_admin)
             return redirect("browse_jobs")
 
     else:
